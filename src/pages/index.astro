@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ProductArt from '../components/ProductArt.astro';
+import ProductCard from '../components/ProductCard.astro';
+import products from '../data/products.json';
+import { goals, posts } from '../data/site.js';
+
+const by = (c) => products.filter((p) => p.collections.includes(c));
+const featured = by('featured');
+const core = by('core').slice(0, 3);
+const daily = by('daily').filter((p) => !core.includes(p)).slice(0, 3);
+const bestsellers = [...core.map((p) => ({ p, tab: 'core' })), ...daily.map((p) => ({ p, tab: 'daily' }))];
+const essentials = by('essentials').slice(0, 4);
+const hero = products.find((p) => p.id === 'daily-protein-blend');
+const pre = products.find((p) => p.id === 'vitaboost-pre-workout');
+const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>Revitalize your wellness journey</h1>
+      <p class="lead">Holistic solutions crafted for mind, body &amp; balance — tailored to your lifestyle.</p>
+      <a href="/shop/" class="btn btn-dark">Explore Products</a>
+      <div class="hero-stat"><strong>20%</strong><span>Off when you build a custom set of 3+</span></div>
+      <a href={`/products/${pre.id}/`} class="mini-card">
+        <span class="mini-art"><ProductArt art={pre.art} size={54} /></span>
+        <span class="mini-name">{pre.name}</span>
+        <span class="mini-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <Photo class="hero-photo" tone="steel" label="Hero photo" />
+      <div class="hero-product"><ProductArt art={hero.art} size={170} /></div>
+      <div class="hero-badge"><strong>{products.length}+</strong><span>Wellness products</span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <div class="marquee-group">
+          <span class="outline">Nourish Daily</span><span class="star">✱</span>
+          <span>Move Better</span><span class="star">✱</span>
+          <span class="outline">Recover Stronger</span><span class="star">✱</span>
+          <span>Feel Total</span><span class="star">✱</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SHOP BY GOALS -->
+  <section class="section wrap" id="goals">
+    <h2 class="section-title center">Shop by goals</h2>
+    <div class="goals">
+      {goals.map((g) => (
+        <a href={`/shop/?goal=${g.id}`} class="goal-card">
+          <Photo tone={g.tone} class="goal-photo" />
+          <div class="goal-text">
+            <h3>{g.title}</h3>
+            <p>{g.blurb}</p>
+          </div>
+          <span class="goal-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CUSTOM SET -->
+  <section class="section wrap" id="bundle">
+    <div class="bundle-head">
+      <div>
+        <h2 class="section-title">Save 20% with your custom set</h2>
+        <p class="muted">Pick any 3 or more essentials and enjoy an automatic 20% off when you bundle.</p>
+      </div>
+      <Photo tone="warm" class="bundle-photo" label="Lifestyle photo" />
+    </div>
+    <div class="bundle-row">
+      <div class="slider-wrap">
+        <div class="slider" id="featured-slider">
+          {featured.map((p) => <ProductCard product={p} />)}
+        </div>
+        <div class="slider-nav">
+          <button data-slide="-1" data-target="#featured-slider" aria-label="Previous">←</button>
+          <button data-slide="1" data-target="#featured-slider" aria-label="Next">→</button>
+        </div>
+      </div>
+      <Photo tone="rose" class="bundle-side" label="Lifestyle photo" />
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="row-head">
+        <h2 class="section-title">Best sellers</h2>
+        <div class="tabs" data-tabs="#bestsellers">
+          <button class="active" data-tab="core">Core Wellness</button>
+          <button data-tab="daily">Daily Rituals</button>
+        </div>
+      </div>
+      <div class="best-grid" id="bestsellers">
+        <Photo tone="steel" class="kit-card" label="">
+          <div class="kit-text">
+            <h3>Complete wellness kit</h3>
+            <a href="/shop/" class="btn btn-light btn-sm">View All</a>
+          </div>
+        </Photo>
+        {bestsellers.map(({ p, tab }) => (
+          <div data-collections={tab} hidden={tab !== 'core'}>
+            <ProductCard product={p} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIALS -->
+  <section class="section wrap essentials">
+    <Photo tone="dark" class="ess-photo" label="">
+      <div class="ess-text">
+        <h2>Must-have wellness essentials</h2>
+        <a href="/shop/" class="btn btn-light btn-sm">View All</a>
+      </div>
+    </Photo>
+    <div class="ess-grid">
+      {essentials.map((p) => <ProductCard product={p} />)}
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <Photo tone="dark" class="banner-photo" label="">
+      <div class="banner-text">
+        <h2>Wellness that fits real life</h2>
+        <p>Simple, effective nutrition made for everyday routines and long-term health.</p>
+        <a href="/shop/" class="btn btn-light">Shop Essentials</a>
+      </div>
+    </Photo>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section wrap">
+    <div class="row-head">
+      <h2 class="section-title">From the journal</h2>
+      <a href="/blog/" class="btn btn-dark btn-sm">View All Blog</a>
+    </div>
+    <div class="blog-grid">
+      {posts.map((post) => (
+        <a href={`/blog/${post.slug}/`} class="blog-card">
+          <Photo tone={post.tone} class="blog-photo"><span class="chip">{post.read}</span></Photo>
+          <time>{fmtDate(post.date)}</time>
+          <h3>{post.title}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const faqs = [
+  ['How does the 20% custom set work?', 'Add any 3 or more items to your cart and 20% comes off automatically at checkout.'],
+  ['Where do you ship?', 'We currently ship within the United States. Shipping options and costs are shown at checkout.'],
+  ['How long does delivery take?', 'Orders are processed within 1–3 business days. Delivery times depend on your location.'],
+  ['Is checkout secure?', 'Yes. Payments are handled by Stripe, one of the world\'s largest payment processors. We never see or store your card details.'],
+  ['Can I return a product?', 'Unopened items can be returned within 30 days of delivery. See our Shipping & Returns page.'],
+  ['Should I talk to my doctor first?', 'If you are pregnant, nursing, taking medication or have a medical condition, check with your healthcare provider before using any supplement.'],
+];
+---
+<Base title="FAQ — TotalVitals">
+  <section class="wrap page-head"><h1>FAQ</h1></section>
+  <section class="wrap prose faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+</Base>

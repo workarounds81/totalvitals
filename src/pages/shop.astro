@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import products from '../data/products.json';
+import { goals } from '../data/site.js';
+---
+<Base title="Shop All — TotalVitals">
+  <section class="wrap page-head">
+    <h1>Shop all</h1>
+    <p>Clean essentials for recovery, performance and everyday wellness. Bundle any 3+ products and save 20%.</p>
+  </section>
+  <section class="wrap" id="goals">
+    <div class="shop-filters" data-tabs="#shop-grid">
+      <button class="active" data-tab="all">All</button>
+      {goals.map((g) => <button data-tab={g.id}>{g.title}</button>)}
+    </div>
+    <div class="shop-grid" id="shop-grid">
+      {products.map((p) => <div data-collections={[p.goal, ...p.collections].join(' ')}><ProductCard product={p} /></div>)}
+    </div>
+  </section>
+  <script is:inline>
+    // Pre-select a goal from ?goal=... (links from "Shop by goals").
+    const g = new URLSearchParams(location.search).get('goal');
+    if (g) addEventListener('DOMContentLoaded', () => document.querySelector(`[data-tab="${CSS.escape(g)}"]`)?.click());
+  </script>
+</Base>

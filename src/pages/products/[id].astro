@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import products from '../../data/products.json';
+import { goals, formatPrice } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { id: p.id }, props: { product: p } }));
+}
+const { product: p } = Astro.props;
+const goal = goals.find((g) => g.id === p.goal);
+const related = products.filter((x) => x.goal === p.goal && x.id !== p.id).slice(0, 4);
+---
+<Base title={`${p.name} — TotalVitals`} description={p.short}>
+  <section class="wrap pdp">
+    <div class="pdp-media"><ProductArt art={p.art} size={380} /></div>
+    <div>
+      <p class="crumbs"><a href="/shop/">Shop</a> / <a href={`/shop/?goal=${goal.id}`}>{goal.title}</a></p>
+      <h1>{p.name}</h1>
+      <p class="pdp-price">{formatPrice(p.price)}</p>
+      <p class="pdp-var">{p.variants}</p>
+      <p class="pdp-desc">{p.description}</p>
+      <ul class="pdp-details">{p.details.map((d) => <li>{d}</li>)}</ul>
+      <div class="pdp-buy">
+        <div class="qty">
+          <button type="button" onclick="const i=this.nextElementSibling;i.value=Math.max(1,+i.value-1)" aria-label="Decrease">−</button>
+          <input id="pdp-qty" type="number" min="1" max="20" value="1" aria-label="Quantity" />
+          <button type="button" onclick="const i=this.previousElementSibling;i.value=Math.min(20,+i.value+1)" aria-label="Increase">+</button>
+        </div>
+        <button class="btn btn-dark" data-add={p.id} data-qty-from="#pdp-qty">Add to Cart</button>
+      </div>
+      <p class="pdp-note">Add 3+ items to your cart to save 20% with a custom set.</p>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section band">
+      <div class="wrap">
+        <h2 class="section-title" style="margin-bottom:28px">You may also like</h2>
+        <div class="best-grid">{related.map((r) => <ProductCard product={r} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

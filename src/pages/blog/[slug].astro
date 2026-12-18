@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/site.js';
+export function getStaticPaths() { return posts.map((post) => ({ params: { slug: post.slug }, props: { post } })); }
+const { post } = Astro.props;
+---
+<Base title={`${post.title} — TotalVitals`}>
+  <section class="wrap page-head"><p class="crumbs"><a href="/blog/">Journal</a> · {post.read}</p><h1>{post.title}</h1></section>
+  <article class="wrap prose">{post.body.map((para) => <p>{para}</p>)}<p><a class="btn btn-dark" href="/shop/">Shop Essentials</a></p></article>
+</Base>

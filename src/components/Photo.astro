@@ -1,0 +1,14 @@
+---
+// Lifestyle photo slot. Pass `src` once you have a real photo (put files in /public/images).
+// Without one, a styled gradient placeholder is shown so the layout still looks right.
+const { src, alt = '', tone = 'steel', class: cls = '', label } = Astro.props;
+---
+<div class:list={['photo', `tone-${tone}`, cls]}>
+  {src ? <img src={src} alt={alt} loading="lazy" /> : (
+    <div class="photo-ph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM9 9h5l2 4 3 1-.5 1.8-3.8-1.2L14 12l-1 3 3 3v4h-2v-3l-3-2.5L9.5 22H7.4l2.4-8.4-1.7 1.3L5 13l1-1.6 3 1.5Z"/></svg>
+      {label && <span>{label}</span>}
+    </div>
+  )}
+  <slot />
+</div>

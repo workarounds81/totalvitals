@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { posts } from '../../data/site.js';
+const fmt = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Base title="Journal — TotalVitals">
+  <section class="wrap page-head"><h1>The journal</h1><p>Simple, practical reads on nutrition, recovery and building habits that last.</p></section>
+  <section class="wrap blog-grid" style="padding-bottom:90px">
+    {posts.map((post) => (
+      <a href={`/blog/${post.slug}/`} class="blog-card">
+        <Photo tone={post.tone} class="blog-photo"><span class="chip">{post.read}</span></Photo>
+        <time>{fmt(post.date)}</time>
+        <h3>{post.title}</h3>
+      </a>
+    ))}
+  </section>
+</Base>
