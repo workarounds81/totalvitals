@@ -32,3 +32,9 @@ npm test         # checkout logic tests
 - Build output directory: `dist`
 - Secret: `STRIPE_SECRET_KEY` (from Stripe → Developers → API keys)
 - Optional variable: `SHIPPING_RATE_ID` (a Stripe shipping rate ID, `shr_...`) to charge shipping
+
+## Preview on GitHub Pages
+
+Every push to `claude/keen-maxwell-wpaoe9` or `main` publishes a preview to
+**https://workarounds81.github.io/totalvitals/** (see `.github/workflows/preview-pages.yml`).
+Checkout is turned off there; the real store runs on Cloudflare Pages.
