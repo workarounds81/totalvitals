@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url.js';
 import '@fontsource/oswald/500.css';
 import '@fontsource/oswald/700.css';
 import '@fontsource/inter/400.css';
@@ -19,14 +20,15 @@ const catalog = Object.fromEntries(products.map((p) => [p.id, { name: p.name, pr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
+    {import.meta.env.PUBLIC_PREVIEW && <div class="preview-bar">Preview site — checkout is turned off here.</div>}
     <Header />
     <main><slot /></main>
     <Footer />
     <CartDrawer />
-    <script is:inline define:vars={{ catalog }}>window.TV_CATALOG = catalog;</script>
-    <script is:inline src="/scripts/cart.js"></script>
+    <script is:inline define:vars={{ catalog, base: u('') }}>window.TV_CATALOG = catalog; window.TV_BASE = base;</script>
+    <script is:inline src={u('/scripts/cart.js')}></script>
   </body>
 </html>

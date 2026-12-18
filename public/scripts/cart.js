@@ -4,6 +4,7 @@
   const BUNDLE_MIN = 3; // must match functions/api/checkout.js
   const BUNDLE_OFF = 0.2;
   const catalog = window.TV_CATALOG || {};
+  const BASE = window.TV_BASE || '';
   const $ = (s) => document.querySelector(s);
   const fmt = (c) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(c / 100);
 
@@ -30,7 +31,7 @@
       subtotal += p.price * q;
       const row = document.createElement('div');
       row.className = 'cart-row';
-      row.innerHTML = `<div><a href="/products/${id}/" class="cart-name"></a><p class="cart-var"></p>
+      row.innerHTML = `<div><a href="${BASE}/products/${id}/" class="cart-name"></a><p class="cart-var"></p>
         <div class="qty"><button data-dec aria-label="Decrease">−</button><span>${q}</span><button data-inc aria-label="Increase">+</button></div></div>
         <div class="cart-right"><strong>${fmt(p.price * q)}</strong><button data-rm class="link">Remove</button></div>`;
       row.querySelector('.cart-name').textContent = p.name;
@@ -75,7 +76,7 @@
     const err = $('[data-cart-error]');
     err.hidden = true; btn.disabled = true; btn.textContent = 'Redirecting…';
     try {
-      const res = await fetch('/api/checkout', {
+      const res = await fetch(BASE + '/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: Object.entries(cart).map(([id, quantity]) => ({ id, quantity })) }),
@@ -89,7 +90,7 @@
     }
   });
 
-  if (location.pathname.startsWith('/success')) { cart = {}; save(); }
+  if (location.pathname.startsWith(BASE + '/success')) { cart = {}; save(); }
 
   // Simple horizontal sliders: [data-slider] with prev/next buttons [data-slide="-1|1"] targeting it.
   document.querySelectorAll('[data-slide]').forEach((b) => b.addEventListener('click', () => {

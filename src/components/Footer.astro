@@ -1,7 +1,10 @@
+---
+import { u } from '../lib/url.js';
+---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a href="/" class="logo logo-light">TOTAL<span>VITALS</span></a>
+      <a href={u('/')} class="logo logo-light">TOTAL<span>VITALS</span></a>
       <p class="footer-blurb">We craft clean, science-based wellness essentials that promote balance and vitality for modern lifestyles.</p>
       <div class="footer-social">
         <span>Stay connected:</span>
@@ -13,27 +16,27 @@
     <div>
       <h4>Shop</h4>
       <ul>
-        <li><a href="/shop/">All Products</a></li>
-        <li><a href="/shop/#goals">Shop by Goals</a></li>
-        <li><a href="/#bundle">Wellness Bundles</a></li>
-        <li><a href="/shop/">New Arrivals</a></li>
+        <li><a href={u('/shop/')}>All Products</a></li>
+        <li><a href={u('/shop/#goals')}>Shop by Goals</a></li>
+        <li><a href={u('/#bundle')}>Wellness Bundles</a></li>
+        <li><a href={u('/shop/')}>New Arrivals</a></li>
       </ul>
     </div>
     <div>
       <h4>Company</h4>
       <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        <li><a href={u('/about/')}>About</a></li>
+        <li><a href={u('/blog/')}>Blog</a></li>
+        <li><a href={u('/faq/')}>FAQ</a></li>
+        <li><a href={u('/contact/')}>Contact</a></li>
       </ul>
     </div>
     <div>
       <h4>Help</h4>
       <ul>
-        <li><a href="/policies/shipping/">Shipping &amp; Returns</a></li>
-        <li><a href="/policies/privacy/">Privacy Policy</a></li>
-        <li><a href="/policies/refund/">Refund Policy</a></li>
+        <li><a href={u('/policies/shipping/')}>Shipping &amp; Returns</a></li>
+        <li><a href={u('/policies/privacy/')}>Privacy Policy</a></li>
+        <li><a href={u('/policies/refund/')}>Refund Policy</a></li>
       </ul>
     </div>
   </div>

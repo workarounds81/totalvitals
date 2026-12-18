@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url.js';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import ProductArt from '../components/ProductArt.astro';
@@ -22,9 +23,9 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { m
     <div class="hero-copy">
       <h1>Revitalize your wellness journey</h1>
       <p class="lead">Holistic solutions crafted for mind, body &amp; balance — tailored to your lifestyle.</p>
-      <a href="/shop/" class="btn btn-dark">Explore Products</a>
+      <a href={u('/shop/')} class="btn btn-dark">Explore Products</a>
       <div class="hero-stat"><strong>20%</strong><span>Off when you build a custom set of 3+</span></div>
-      <a href={`/products/${pre.id}/`} class="mini-card">
+      <a href={u(`/products/${pre.id}/`)} class="mini-card">
         <span class="mini-art"><ProductArt art={pre.art} size={54} /></span>
         <span class="mini-name">{pre.name}</span>
         <span class="mini-go" aria-hidden="true">→</span>
@@ -56,7 +57,7 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { m
     <h2 class="section-title center">Shop by goals</h2>
     <div class="goals">
       {goals.map((g) => (
-        <a href={`/shop/?goal=${g.id}`} class="goal-card">
+        <a href={u(`/shop/?goal=${g.id}`)} class="goal-card">
           <Photo tone={g.tone} class="goal-photo" />
           <div class="goal-text">
             <h3>{g.title}</h3>
@@ -105,7 +106,7 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { m
         <Photo tone="steel" class="kit-card" label="">
           <div class="kit-text">
             <h3>Complete wellness kit</h3>
-            <a href="/shop/" class="btn btn-light btn-sm">View All</a>
+            <a href={u('/shop/')} class="btn btn-light btn-sm">View All</a>
           </div>
         </Photo>
         {bestsellers.map(({ p, tab }) => (
@@ -122,7 +123,7 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { m
     <Photo tone="dark" class="ess-photo" label="">
       <div class="ess-text">
         <h2>Must-have wellness essentials</h2>
-        <a href="/shop/" class="btn btn-light btn-sm">View All</a>
+        <a href={u('/shop/')} class="btn btn-light btn-sm">View All</a>
       </div>
     </Photo>
     <div class="ess-grid">
@@ -136,7 +137,7 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { m
       <div class="banner-text">
         <h2>Wellness that fits real life</h2>
         <p>Simple, effective nutrition made for everyday routines and long-term health.</p>
-        <a href="/shop/" class="btn btn-light">Shop Essentials</a>
+        <a href={u('/shop/')} class="btn btn-light">Shop Essentials</a>
       </div>
     </Photo>
   </section>
@@ -145,11 +146,11 @@ const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { m
   <section class="section wrap">
     <div class="row-head">
       <h2 class="section-title">From the journal</h2>
-      <a href="/blog/" class="btn btn-dark btn-sm">View All Blog</a>
+      <a href={u('/blog/')} class="btn btn-dark btn-sm">View All Blog</a>
     </div>
     <div class="blog-grid">
       {posts.map((post) => (
-        <a href={`/blog/${post.slug}/`} class="blog-card">
+        <a href={u(`/blog/${post.slug}/`)} class="blog-card">
           <Photo tone={post.tone} class="blog-photo"><span class="chip">{post.read}</span></Photo>
           <time>{fmtDate(post.date)}</time>
           <h3>{post.title}</h3>

@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url.js';
 import Base from '../../layouts/Base.astro';
 import ProductArt from '../../components/ProductArt.astro';
 import ProductCard from '../../components/ProductCard.astro';
@@ -16,7 +17,7 @@ const related = products.filter((x) => x.goal === p.goal && x.id !== p.id).slice
   <section class="wrap pdp">
     <div class="pdp-media"><ProductArt art={p.art} size={380} /></div>
     <div>
-      <p class="crumbs"><a href="/shop/">Shop</a> / <a href={`/shop/?goal=${goal.id}`}>{goal.title}</a></p>
+      <p class="crumbs"><a href={u('/shop/')}>Shop</a> / <a href={u(`/shop/?goal=${goal.id}`)}>{goal.title}</a></p>
       <h1>{p.name}</h1>
       <p class="pdp-price">{formatPrice(p.price)}</p>
       <p class="pdp-var">{p.variants}</p>
